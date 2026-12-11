@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bernie Shishaye's blog</title>
-<meta name="description" content="Notes on Salesforce, Agentforce, enterprise integration and building with AI, by Salesforce Technical Architect Bernie Shishaye.">
+<meta name="description" content="Technical posts on Apex, Lightning Web Components, integration and architecture, plus notes on Agentforce and building with AI, by Salesforce Technical Architect Bernie Shishaye.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -84,6 +84,19 @@ footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer a{color:var(--bg);font-weight:600}
 footer p{margin:0}
+:root{--amber:light-dark(#a86400,#f2b84b)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tools .filters{margin:0}
+.search{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:22px;background:var(--bg);color:var(--ink);width:min(100%,280px)}
+.search:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.body ol,.body ul{margin:0 0 12px;padding-left:20px}
+.body li{margin:3px 0}
+.code{position:relative;margin:0 0 12px}
+.code pre{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;font:13.5px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;tab-size:2}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;font-weight:600;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--blue)}
+.src{font-size:15px}
+.empty{color:var(--soft);padding:18px 0}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.notes summary{grid-template-columns:minmax(0,1fr) auto}.notes time{grid-column:1}.tags{grid-row:1;grid-column:2}.notes h3,.notes .ex{grid-column:1/-1}.body{margin-left:0}.job{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stats dd{font-size:13px}nav{gap:0 16px}}
@@ -94,7 +107,7 @@ footer p{margin:0}
 <header class="top band">
   <div class="wrap">
     <a class="brand" href="#top"><i></i>Bernie Shishaye</a>
-    <nav aria-label="Sections"><a href="#notes">Notes</a><a href="#career">Career</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#posts">Posts</a><a href="#notes">Notes</a><a href="#career">Career</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -103,7 +116,7 @@ footer p{margin:0}
   <div class="wrap">
     <div>
       <h1>Connecting systems, now with agents</h1>
-      <p class="lede">I'm <b>Bernie Shishaye</b>, a Salesforce Technical Architect at General Dynamics Information Technology, based in Charlotte, North Carolina. These are my notes on Salesforce, enterprise integration and building with AI.</p>
+      <p class="lede">I'm <b>Bernie Shishaye</b>, a Salesforce Technical Architect at General Dynamics Information Technology, based in Charlotte, North Carolina. I've been writing about Apex, Lightning Web Components, integration and architecture since 2021, and lately about building with AI.</p>
     </div>
     <dl class="stats">
       <div><dt>20+</dt><dd>Salesforce certifications</dd></div>
@@ -120,10 +133,23 @@ footer p{margin:0}
   </div>
 </section>
 
+<section class="band" id="posts">
+  <div class="wrap">
+    <h2>Technical posts</h2>
+    <p class="sub">Patterns, snippets and study notes from building on Salesforce, collected from my Blogger and Wix blogs.</p>
+    <div class="tools">
+      <div class="filters" id="pfilters" role="group" aria-label="Filter posts by topic"></div>
+      <input class="search" id="psearch" type="search" placeholder="Search posts" aria-label="Search posts">
+    </div>
+    <ul class="notes" id="plist"></ul>
+    <p class="small">Code is lightly edited from the originals. Each post links to where it first appeared.</p>
+  </div>
+</section>
+
 <section class="band" id="notes">
   <div class="wrap">
     <h2>Notes</h2>
-    <p class="sub">Short write-ups on what I'm learning and what's changing on the platforms I work with.</p>
+    <p class="sub">Short takes on what I'm learning and what's changing on the platforms I work with.</p>
     <div class="filters" role="group" aria-label="Filter notes">
       <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
       <button type="button" id="f-ai" data-f="AI" aria-pressed="false">AI</button>
@@ -176,6 +202,201 @@ footer p{margin:0}
   </div>
 </footer>
 
+<script type="text/plain" id="c-iter">public class CustomIterable implements Iterable<Account> {
+    public Iterator<Account> iterator() {
+        List<Account> accs = [SELECT Id, Name, NumberOfEmployees FROM Account LIMIT 10];
+        return new CustomIterator(accs); // your Iterator<Account>: hasNext() and next()
+    }
+}
+
+global class BatchClass implements Database.Batchable<Account> {
+    global Iterable<Account> start(Database.BatchableContext info) {
+        return new CustomIterable();
+    }
+    global void execute(Database.BatchableContext info, List<Account> scope) {
+        for (Account acc : scope) {
+            acc.NumberOfEmployees = 69;
+        }
+        update scope;
+    }
+    global void finish(Database.BatchableContext info) {}
+}</script>
+<script type="text/plain" id="c-js">const user = { firstName: 'Ada', lastName: 'Lovelace' };
+
+// Template literals instead of string concatenation
+console.log(`User ${user.firstName} is not available`);
+console.log(`Line 1
+Line 2`);
+
+// Shorthand properties and destructuring
+const firstName = 'Ada', lastName = 'Lovelace';
+const usr = { firstName, lastName };
+const [one, two, ...rest] = [1, 2, 3, 4];
+
+// Default parameters instead of p2 = p2 || 'World!'
+function helloWorld(p1, p2 = 'World!') {
+  return `${p1} ${p2}`;
+}</script>
+<script type="text/plain" id="c-jest">import { describe, expect, test } from '@jest/globals';
+import { sum } from './sum';
+
+describe('sum module', () => {
+  test('adds 1 + 2 to equal 3', () => {
+    expect(sum(1, 2)).toBe(3);                 // exact equality (Object.is)
+  });
+
+  test('object assignment', () => {
+    const data = { one: 1 };
+    data.two = 2;
+    expect(data).toEqual({ one: 1, two: 2 });  // checks every field recursively
+  });
+
+  test('null', () => {
+    const n = null;
+    expect(n).toBeNull();
+    expect(n).toBeDefined();
+    expect(n).toBeFalsy();
+  });
+});</script>
+<script type="text/plain" id="c-di">public interface IOrder {
+    void order(SObject item);
+}
+
+public class OnlineOrder implements IOrder {
+    public void order(SObject item) { System.debug('Online order'); }
+}
+
+public class OrderViaPhone implements IOrder {
+    public void order(SObject item) { System.debug('Order via phone'); }
+}
+
+public with sharing class OrderService {
+    private static final Map<String, Type> SERVICES = new Map<String, Type>{
+        'Online' => OnlineOrder.class,
+        'Phone'  => OrderViaPhone.class
+    };
+
+    public static void order(SObject item, String orderType) {
+        IOrder service = (IOrder) SERVICES.get(orderType).newInstance();
+        service.order(item);
+    }
+}</script>
+<script type="text/plain" id="c-dw">// Transformation saved in the project as dw/csvToContacts.dwl
+DataWeave.Script script = new DataWeaveScriptResource.csvToContacts();
+DataWeave.Result result = script.execute(
+    new Map<String, Object>{ 'records' => inputCsv }
+);
+List<Contact> contacts = (List<Contact>) result.getValue();</script>
+<script type="text/plain" id="c-bind"><!-- owner.html: data flows one way, from owner to child -->
+<template>
+  <c-child first-name={fName}></c-child>
+</template>
+
+// Run two Apex calls in parallel and use both results
+Promise.all([getAccountList(), getMyTasks()]).then(([accounts, tasks]) => {
+  console.log('accounts', accounts);
+  console.log('tasks', tasks);
+});</script>
+<script type="text/plain" id="c-modal">// modalLWC.js
+import LightningModal from 'lightning/modal';
+export default class ModalLWC extends LightningModal {
+  handleOkay() { this.close('okay'); }
+}
+
+// modalWrapper.js
+import { LightningElement } from 'lwc';
+import ModalLWC from 'c/modalLWC';
+export default class ModalWrapper extends LightningElement {
+  async handleClick() {
+    const result = await ModalLWC.open({
+      size: 'large',
+      description: "Accessible description of the modal's purpose",
+      content: 'Passed into content api'
+    });
+    console.log(result); // 'okay', or undefined if closed with the X button
+  }
+}</script>
+<script type="text/plain" id="c-soql">String acctName = someAcct.Name;
+
+// The bind variable must be in scope of the query
+List<Account> a1 = Database.query(
+    'SELECT Id, Name FROM Account WHERE Name = :acctName', AccessLevel.USER_MODE);
+
+// Or pass the binds explicitly, with no scope rules
+Map<String, Object> binds = new Map<String, Object>{ 'acctName' => someAcct.Name };
+List<Account> a2 = Database.queryWithBinds(
+    'SELECT Id, Name FROM Account WHERE Name = :acctName', binds, AccessLevel.USER_MODE);</script>
+<script type="text/plain" id="c-gen">// Group any SObject list by any field in one call
+List<Account> accounts = [SELECT FIELDS(STANDARD) FROM Account ORDER BY BillingCountry];
+Map<String, List<Account>> byCountry =
+    MapAggregator<String, Account>.getSObjectsByField(accounts, Account.BillingCountry);</script>
+<script type="text/plain" id="c-queue">public with sharing class QueryChunkingQueueable implements Queueable {
+    private Database.QueryLocator locator;
+
+    public QueryChunkingQueueable() {
+        locator = Database.getQueryLocator(
+            'SELECT Id, Name FROM Contact WHERE LastActivityDate = LAST_N_DAYS:400');
+    }
+
+    public void execute(QueueableContext ctx) {
+        List<Contact> contacts = locator.queryMore(200);
+        // do something with this chunk
+        if (locator.hasMore()) {
+            System.enqueueJob(this);
+        }
+    }
+}</script>
+<script>
+{
+const BL='https://bernieshishaye.blogspot.com/';
+const PC={Apex:'var(--blue)',LWC:'var(--green)',Testing:'var(--amber)',Integration:'var(--red)',Architecture:'var(--ink)'};
+const posts=[
+ {d:'Feb 2025',t:'CTA: how to spot a large data volume',tags:['Architecture'],ex:'The rule of thumb for when an object counts as an LDV.',b:['First you need to be able to identify a large data volume (LDV). A simple test: an object is an LDV if it meets at least one of these conditions.'],l:['It has more than 5 million records.','Its growth rate would create 5 million new records a year.'],b2:['Other signs that point to an LDV use case:'],l2:['Thousands of active users can use the org at the same time.','Parent objects have child records numbering more than 10,000.','The org uses more than 100 GB of storage.'],src:'https://berehane866.wixsite.com/berehane/post/cta-ldv-first-you-need-to-be-able-to-identify-an-ldv-a-simple-mathematical-method-can-be-use',sn:'Wix'},
+ {d:'Jan 2024',t:'Custom Iterable in a batch class',tags:['Apex'],ex:'Feed a batch job from any list, not just a SOQL query.',b:['When a batch’s scope can’t come from a single query, return your own Iterable from start():'],ol:['Create a custom Iterator with hasNext() and next().','Create a custom Iterable that returns it.','Make start() return the Iterable.'],code:'c-iter',src:BL+'2024/01/custom-iterable-in-batch-class.html',sn:'Blogger'},
+ {d:'Jan 2024',t:'Modern JavaScript for LWC',tags:['LWC'],ex:'Template literals, destructuring and default parameters.',b:['Three ES6 habits that make Lightning Web Components code shorter and clearer.'],code:'c-js',src:BL+'2024/01/modern-javascript-with-lwc.html',sn:'Blogger'},
+ {d:'Aug 2023',t:'A code coverage report with the Tooling API',tags:['Testing','Apex'],ex:'Query org-wide coverage from Apex.',b:['Two classes that use the Tooling API to pull code coverage and aggregate it into a report. The source is on GitHub:'],links:[['CodeCoverageHelper.cls','https://github.com/bashisha/AutomatedTesting/blob/master/force-app/main/default/classes/CodeCoverageHelper.cls'],['CodeCoverageAggregate.cls','https://github.com/bashisha/AutomatedTesting/blob/master/force-app/main/default/classes/CodeCoverageAggregate.cls']],src:BL+'2023/08/tooling-api-to-run-code-coverage-report.html',sn:'Blogger'},
+ {d:'Jul 2023',t:'Setting up Jest for Lightning Web Components',tags:['Testing','LWC'],ex:'What Jest tests cover, and the commands to get started.',b:['Jest tests components in isolation. Use them to:'],l:['Test a component’s public properties, methods and events.','Test basic user interaction, such as clicks.','Verify the DOM output.','Verify that events fire when expected.'],b2:['To set it up:'],ol2:['Make sure the Salesforce CLI is up to date.','Run npm install.','Run npm install @salesforce/sfdx-lwc-jest --save-dev.'],src:BL+'2023/07/lwc-jtest-steps.html',sn:'Blogger'},
+ {d:'Jul 2023',t:'LWC Jest cheatsheet',tags:['Testing','LWC'],ex:'The matchers I reach for most.',b:['toBe checks exact equality with Object.is. toEqual checks every field of an object or array, and ignores keys whose value is undefined.'],code:'c-jest',src:BL+'2023/07/jest-cheatsheet-setup-describescoped.html',sn:'Blogger'},
+ {d:'May 2023',t:'Development Lifecycle and Deployment exam notes',tags:['Architecture'],ex:'Release management and the agile values behind it.',b:['For release management, keep a single repository with a branch per project. Integrating an agile issue tracker with testing and CI lets developers see automated test results and build status right on the user story.','The Agile Manifesto values:'],l:['Individuals and interactions over processes and tools.','Working software over comprehensive documentation.','Customer collaboration over contract negotiation.','Responding to change over following a plan.'],b2:['Salesforce’s agile values: respect people, eliminate waste, deliver fast, make just-in-time decisions, optimise the whole, create knowledge and build quality in.'],src:BL+'2023/05/development-lifecycle-and-deployment.html',sn:'Blogger'},
+ {d:'May 2023',t:'Dependency injection in Apex',tags:['Apex'],ex:'Pick an implementation at run time with Type.newInstance().',b:['Map each key to a class that implements a shared interface, then create the right one when you need it. Adding a new channel means adding one class and one map entry.'],code:'c-di',src:BL+'2023/05/iocdi-in-apex.html',sn:'Blogger'},
+ {d:'May 2023',t:'DataWeave in Apex',tags:['Integration','Apex'],ex:'Let DataWeave do the data transformation.',b:['Turning a complex file from an integration into Apex objects by hand takes a lot of code. DataWeave excels at transformation, so write the script in the DataWeave playground, save it in your project and call it from Apex. The feature was in beta when I wrote this.'],code:'c-dw',src:BL+'2023/05/leverage-power-of-dataweave-to.html',sn:'Blogger'},
+ {d:'May 2023',t:'LWC data binding and Promise.all',tags:['LWC'],ex:'One-way binding, and running calls in parallel.',b:['In Lightning Web Components, property binding is one way: changes in the owner flow down to the child, never back up. The child must treat those values as read-only, or you’ll see an error in the console.'],code:'c-bind',src:BL+'2023/05/lwc.html',sn:'Blogger'},
+ {d:'May 2023',t:'Modals with LightningModal',tags:['LWC'],ex:'The modal component introduced in Winter ’23.',b:['Extend LightningModal in its own component, then open it from any other component and await the result.'],code:'c-modal',src:BL+'2023/05/lwc-modal-implementation-with-new-modal.html',sn:'Blogger'},
+ {d:'May 2023',t:'Single sign-on between two Salesforce orgs',tags:['Integration'],ex:'One org as identity provider, the other as service provider.',b:['Steps, with the identity provider (IdP) org first:'],ol:['On the IdP, create a self-signed certificate and download it.','Enable the identity provider in Setup.','Download its metadata or copy the IdP URL.','In the service provider org, add the IdP URL to Remote Site Settings.','Create Single Sign-On Settings from step 3, using Federation ID rather than username.','In My Domain authentication settings, select the IdP.','On the IdP, create a connected app with SAML enabled: Entity ID is the SP URL, ACS URL is the login URL from the SSO settings, and use the same certificate.','Create a user with the same Federation ID in both orgs.'],src:BL+'2023/05/single-sign-on-configuration-between-2.html',sn:'Blogger'},
+ {d:'May 2023',t:'Dynamic query variables in SOQL',tags:['Apex'],ex:'Database.queryWithBinds and user-mode queries.',b:['With Database.query the bind variable must be in the same scope as the query. Database.queryWithBinds takes the binds as a map instead.'],code:'c-soql',src:BL+'2023/05/dynamic-query-variables-in-soql.html',sn:'Blogger'},
+ {d:'May 2023',t:'Apex generics, previewed at TrailblazerDX',tags:['Apex'],ex:'Grouping records by any field in one line.',b:['Say you want accounts grouped by BillingCountry. Today you query, loop and build the map yourself, and write another method when someone asks for BillingCity. With generics, a MapAggregator in the framework does it for any field.'],code:'c-gen',src:BL+'2023/05/apex-generics-are-coming.html',sn:'Blogger'},
+ {d:'Feb 2022',t:'Batch-like processing with Queueable',tags:['Apex'],ex:'A lightweight alternative to Batch Apex.',b:['You can’t start another asynchronous process from a batch execute block, but a Queueable that re-enqueues itself can process records in chunks. Combine it with Queueable delays, maxStackDepth and a dedupe key to avoid launching duplicate jobs.'],code:'c-queue',src:BL+'2022/02/codes.html',sn:'Blogger'},
+ {d:'Jan 2022',t:'A formula for title case',tags:['Apex'],ex:'Turn “tHe woRld is Great” into “The World Is Great”.',b:['A formula field that capitalises the first letter of each word, using nested FIND, MID, UPPER and LOWER. The full formula is in the original post.'],src:BL+'2022/01/important-tricks-in-salesforce-formula.html',sn:'Blogger'}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ul=a=>a?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const ol=a=>a?`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';
+const ps=a=>a?a.map(p=>`<p>${esc(p)}</p>`).join(''):'';
+const plist=document.getElementById('plist');
+plist.innerHTML=posts.map((n,i)=>`<li data-tags="${n.tags.join(' ')}" data-q="${esc((n.t+' '+n.ex+' '+n.tags.join(' ')).toLowerCase())}"><details id="post-${i}"${i===0?' open':''}><summary><time>${n.d}</time><span class="tags">${n.tags.map(x=>`<span class="tag" style="--c:${PC[x]}">${x}</span>`).join('')}</span><h3>${esc(n.t)}</h3><p class="ex">${esc(n.ex)}</p></summary><div class="body">${ps(n.b)}${ul(n.l)}${ol(n.ol)}${ps(n.b2)}${ul(n.l2)}${ol(n.ol2)}${n.links?`<ul>${n.links.map(([a,h])=>`<li><a href="${h}">${a}</a></li>`).join('')}</ul>`:''}${n.code?`<div class="code"><button type="button" class="copy">Copy</button><pre><code data-src="${n.code}"></code></pre></div>`:''}<p class="src"><a href="${n.src}">Original post on ${n.sn}</a></p></div></details></li>`).join('')+'<li class="empty" id="pempty" hidden>No posts match.</li>';
+for(const c of plist.querySelectorAll('code[data-src]')){c.textContent=document.getElementById(c.dataset.src).textContent}
+plist.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(err){b.textContent='Select and copy'}
+  setTimeout(()=>{b.textContent='Copy'},1600);
+});
+const topics=['All',...Object.keys(PC)];
+const pf=document.getElementById('pfilters');
+pf.innerHTML=topics.map((t,i)=>`<button type="button" id="pf-${t.toLowerCase()}" data-f="${t}" aria-pressed="${i===0}">${t}</button>`).join('');
+let pTopic='All';
+const ps2=document.getElementById('psearch');
+const applyP=()=>{
+  const q=ps2.value.trim().toLowerCase();let shown=0;
+  for(const li of plist.querySelectorAll('li[data-tags]')){
+    const ok=(pTopic==='All'||li.dataset.tags.split(' ').includes(pTopic))&&(!q||li.dataset.q.includes(q));
+    li.hidden=!ok;if(ok)shown++;
+  }
+  document.getElementById('pempty').hidden=shown>0;
+};
+pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pTopic=b.dataset.f;for(const x of pf.children)x.setAttribute('aria-pressed',String(x===b));applyP()});
+ps2.addEventListener('input',applyP);
+}
+</script>
 <script>
 {
 const C={AI:'var(--blue)',Salesforce:'var(--red)',Career:'var(--green)'};
@@ -191,7 +412,7 @@ const notes=[
 const list=document.getElementById('list');
 const tag=x=>`<span class="tag" style="--c:${C[x]}">${x}</span>`;
 list.innerHTML=notes.map((n,i)=>`<li data-tags="${n.tags.join(' ')}"><details id="note-${i}"${i===0?' open':''}><summary><time>${n.d}</time><span class="tags">${n.tags.map(tag).join('')}</span><h3>${n.t}</h3><p class="ex">${n.ex}</p></summary><div class="body">${n.b.map(p=>`<p>${p}</p>`).join('')}${n.q?`<blockquote>${n.q}</blockquote>`:''}</div></details></li>`).join('');
-const btns=[...document.querySelectorAll('.filters button')];
+const btns=[...document.querySelectorAll('#notes .filters button')];
 btns.forEach(b=>b.addEventListener('click',()=>{
   const f=b.dataset.f;
   btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
