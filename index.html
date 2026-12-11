@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernie Shishaye's blog</title>
+<meta name="description" content="Notes on Salesforce, Agentforce, enterprise integration and building with AI, by Salesforce Technical Architect Bernie Shishaye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#5b6470,#9aa4b2);--rule:light-dark(#e3e6ea,#252b34);--panel:light-dark(#f5f7f9,#151a21);--blue:light-dark(#0a5cff,#4d8bff);--green:light-dark(#00a05a,#2ec27e);--red:light-dark(#e6261f,#ff5a52)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header.top{border-bottom:1px solid var(--rule);padding-block:16px}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;border:3px solid var(--blue);display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.lede{font-size:17px;color:var(--soft);max-width:60ch;margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.stats div{border-top:3px solid var(--ink);padding-top:8px}
+.stats dt{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.stats dd{margin:2px 0 0;font-size:14px;color:var(--soft);line-height:1.35}
+.map{padding-top:8px}
+.fig{position:relative;height:280px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--soft);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c)}
+h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--soft);margin:0 0 24px}
+section+section{border-top:1px solid var(--rule)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{border-top:1px solid var(--rule)}
+.notes li:last-child{border-bottom:1px solid var(--rule)}
+.notes details{padding:18px 0}
+.notes summary{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;cursor:pointer;list-style:none}
+.notes summary::-webkit-details-marker{display:none}
+.notes time{color:var(--soft);font-size:15px;white-space:nowrap}
+.notes h3{font-size:21px;line-height:1.3;margin:0;font-weight:600}
+.notes summary:hover h3{color:var(--blue)}
+.notes .ex{grid-column:2;color:var(--soft);margin:2px 0 0;max-width:68ch}
+.tags{display:flex;gap:6px;grid-row:1;grid-column:3}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}
+.body{margin:14px 0 4px calc(8.5em + 24px);max-width:68ch}
+.body p{margin:0 0 12px}
+.body blockquote{margin:0 0 12px;padding-left:16px;border-left:3px solid var(--rule);color:var(--soft)}
+.small{font-size:14px;color:var(--soft);margin-top:16px}
+.job{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.job .when{color:var(--soft);font-size:15px}
+.job h3{margin:0;font-size:19px;font-weight:600;line-height:1.3}
+.job .org{color:var(--soft);margin:0 0 6px}
+.job .org b{color:var(--ink);font-weight:500}
+.job ul{margin:0;padding-left:18px;max-width:72ch}
+.job li{margin:2px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.card h3{margin:0;font-size:17px;font-weight:600}
+.card p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--rule);border-radius:16px;padding:4px 12px;font-size:15px}
+h4{font-size:15px;font-weight:600;margin:24px 0 10px;color:var(--soft)}
+h4:first-child{margin-top:0}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{color:var(--bg);font-weight:600}
+footer p{margin:0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.notes summary{grid-template-columns:minmax(0,1fr) auto}.notes time{grid-column:1}.tags{grid-row:1;grid-column:2}.notes h3,.notes .ex{grid-column:1/-1}.body{margin-left:0}.job{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats dd{font-size:13px}nav{gap:0 16px}}
+@media(prefers-reduced-motion:no-preference){.now{animation:pulse 2.4s ease-out infinite}@keyframes pulse{0%{r:14;opacity:.55}100%{r:30;opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Bernie Shishaye</a>
+    <nav aria-label="Sections"><a href="#notes">Notes</a><a href="#career">Career</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Connecting systems, now with agents</h1>
+      <p class="lede">I'm <b>Bernie Shishaye</b>, a Salesforce Technical Architect at General Dynamics Information Technology, based in Charlotte, North Carolina. These are my notes on Salesforce, enterprise integration and building with AI.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>20+</dt><dd>Salesforce certifications</dd></div>
+      <div><dt>18+ yrs</dt><dd>designing and building software</dd></div>
+      <div><dt>3×</dt><dd>Trailhead Ranger</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="map band" style="padding-top:0" aria-label="Career line">
+  <div class="wrap">
+    <div class="fig" id="fig"><svg id="metro" role="img" aria-label="Career line from UNC Charlotte in 2009, through Microsoft, Bank of America, Wells Fargo and Capgemini, to GDIT since 2023"></svg></div>
+    <div class="legend"><span style="--c:var(--blue)">Engineering</span><span style="--c:var(--green)">Banking</span><span style="--c:var(--red)">Architecture and consulting</span></div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>Notes</h2>
+    <p class="sub">Short write-ups on what I'm learning and what's changing on the platforms I work with.</p>
+    <div class="filters" role="group" aria-label="Filter notes">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button type="button" id="f-ai" data-f="AI" aria-pressed="false">AI</button>
+      <button type="button" id="f-sf" data-f="Salesforce" aria-pressed="false">Salesforce</button>
+      <button type="button" id="f-career" data-f="Career" aria-pressed="false">Career</button>
+    </div>
+    <ul class="notes" id="list"></ul>
+    <p class="small">Adapted from my posts on LinkedIn.</p>
+  </div>
+</section>
+
+<section class="band" id="career">
+  <div class="wrap">
+    <h2>Career</h2>
+    <p class="sub">From .NET and SQL Server to integration platforms, Salesforce architecture and agentic AI.</p>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="credentials">
+  <div class="wrap cols">
+    <div>
+      <h2>Credentials</h2>
+      <p class="sub">25 licenses and certifications, including:</p>
+      <div class="cards">
+        <div class="card"><h3>Building with the Claude API</h3><p>Anthropic · July 2026</p></div>
+        <div class="card"><h3>Salesforce Certified Agentforce Specialist</h3><p>Salesforce · September 2025</p></div>
+        <div class="card"><h3>AgentBlazer Legend, 2026</h3><p>Salesforce Trailhead</p></div>
+        <div class="card"><h3>20+ Salesforce certifications</h3><p>Plus 1 Microsoft certification and 3× Trailhead Ranger</p></div>
+      </div>
+      <h4 style="margin-top:28px">Education</h4>
+      <div class="cards">
+        <div class="card"><h3>MSc, Computer Engineering</h3><p>University of North Carolina at Charlotte · 2007–2009</p></div>
+        <div class="card"><h3>BSc, Computer Engineering</h3><p>University of North Carolina at Charlotte · 2004–2006</p></div>
+      </div>
+    </div>
+    <div>
+      <h2>Toolbox</h2>
+      <p class="sub">What I reach for, grouped by layer.</p>
+      <div id="skills"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <p>Bernie Shishaye · Charlotte, North Carolina</p>
+    <p>Say hello on <a href="https://www.linkedin.com/in/bshishaye/">LinkedIn</a> (linkedin.com/in/bshishaye)</p>
+  </div>
+</footer>
+
+<script>
+{
+const C={AI:'var(--blue)',Salesforce:'var(--red)',Career:'var(--green)'};
+// To add a post, add an entry at the top of this list.
+const notes=[
+ {d:'Jul 2026',t:'Building with the Claude API',tags:['AI'],ex:'I earned Anthropic Academy’s Building with the Claude API credential.',b:['Anthropic Academy’s materials are seriously top-tier and very clean to work through. I’m excited to have earned the Building with the Claude API credential.']},
+ {d:'Jun 2026',t:'Claude Code in Action',tags:['AI'],ex:'A course that’s spot on for getting more out of AI code generation.',b:['I found the Claude Code in Action course spot on for making better use of Anthropic’s AI for code generation.']},
+ {d:'Apr 2026',t:'AgentBlazer Legend, 2026',tags:['Salesforce','AI','Career'],ex:'Two months of agentic work, and why the skills carry over to any framework.',b:['I reached 2026 AgentBlazer Legend status in Salesforce. It was an exciting journey of more than two months, because it requires earning the Agentforce Specialist certification.','The AI expertise you gain along the way is usable in any AI framework. The prompt engineering and agentic development transfer to any agent work. I’d call it a complete, end-to-end implementation of agents in enterprise software.','It also convinced me that Salesforce is at the top of its game in the AI race.']},
+ {d:'Apr 2026',t:'An AI agent designed a CPU in twelve hours',tags:['AI'],ex:'Concept to tape-out for a RISC-V chip, in a day instead of a quarter.',b:['Peter Diamandis wrote about Verkor AI’s Design Conductor, an agent reported to have designed a complete 1.5 GHz, Linux-capable RISC-V CPU from concept to tape-out in twelve hours.','A traditional engineering team would have needed about ninety days for the same work. That is roughly a 180× compression of the engineering cycle, and every industry that depends on custom hardware just gained a new superpower.','My take: the future is scary.']},
+ {d:'Apr 2026',t:'File scanning moves into Salesforce core',tags:['Salesforce'],ex:'Spring ’26 adds native malware detection for Salesforce Files. No more EzProtect.',b:['Salesforce Spring ’26 introduces a native File Scan (malware detection) feature for Salesforce Files, a major security milestone for the platform.','Until now, customers relied heavily on third-party AppExchange products such as EzProtect to guard against malicious uploads. With Spring ’26, Salesforce takes its first step toward built-in file security.']},
+ {d:'Dec 2025',t:'Learning speed is the skill',tags:['Career'],ex:'What matters most isn’t what you know.',b:['A line from Peter Diamandis I keep coming back to:'],q:'“it’s how fast you can learn and reimagine what’s possible.”'}
+];
+const list=document.getElementById('list');
+const tag=x=>`<span class="tag" style="--c:${C[x]}">${x}</span>`;
+list.innerHTML=notes.map((n,i)=>`<li data-tags="${n.tags.join(' ')}"><details id="note-${i}"${i===0?' open':''}><summary><time>${n.d}</time><span class="tags">${n.tags.map(tag).join('')}</span><h3>${n.t}</h3><p class="ex">${n.ex}</p></summary><div class="body">${n.b.map(p=>`<p>${p}</p>`).join('')}${n.q?`<blockquote>${n.q}</blockquote>`:''}</div></details></li>`).join('');
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  for(const li of list.children){li.hidden=!(f==='all'||li.dataset.tags.split(' ').includes(f))}
+}));
+
+const jobs=[
+ {w:'Sep 2023 – now',r:'Salesforce Technical Architect',o:'General Dynamics Information Technology',m:'Full-time · Remote',c:'var(--red)',p:['Architect and lead on Salesforce delivery.']},
+ {w:'Aug 2020 – Sep 2023',r:'Technical Architect',o:'Capgemini',m:'Full-time · Hybrid',c:'var(--red)',p:['Subject-matter expert for rolling out Tableau CRM Analytics, bringing in data from Snowflake.','Led two delivery teams.']},
+ {w:'May 2017 – Aug 2020',r:'Solution Architect',o:'Wells Fargo',m:'Full-time · Charlotte',c:'var(--green)',p:['Moved existing CRM systems to Salesforce Lightning, packaged solutions for other lines of business and integrated existing web apps into Salesforce.','MuleSoft and Salesforce subject-matter expert in the Center for Enablement that brought MuleSoft into the bank’s stack; defined and tested the SLAs it could offer.','Built and maintained real-time and near-real-time APIs with BizTalk, .NET services and MuleSoft.','Led a team of five across several workstreams, working with security and data provisioning on compliance and analytics data.','Standardised logging into Splunk and helped set up Jenkins and UDeploy for CI/CD.']},
+ {w:'Oct 2015 – May 2017',r:'Senior Software Engineer',o:'Wells Fargo',m:'Charlotte',c:'var(--green)',p:['Designed and built a mobile app for the business, with a REST wrapper over the enterprise service bus and test-driven development front and back.','Moved the app from Angular.js, Knockout and Require.js to Angular 2 and then Angular 4, with Ionic, Material and responsive cross-platform UI.']},
+ {w:'Jul 2014 – Apr 2015',r:'Senior Programmer',o:'Bank of America',m:'',c:'var(--green)',p:['Gathered requirements, sized stories and laid the app’s groundwork with templates other developers extended.','Built UIs, business rule engines, WCF and REST services.']},
+ {w:'Dec 2013 – Jun 2014',r:'Senior Systems Engineer',o:'Microsoft',m:'Contract · Charlotte',c:'var(--blue)',p:['Helped build a cloud service, including a continuous integration and deployment component and a system health checker.','Wrote unit, integration and acceptance tests, plus design and user documentation.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3><span class="dot" style="--c:${j.c}"></span>${j.r}</h3><p class="org"><b>${j.o}</b>${j.m?' · '+j.m:''}</p><ul>${j.p.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const skills=[
+ ['Salesforce and AI',['Salesforce Lightning','Agentforce','Prompt engineering','Tableau CRM Analytics','Claude API','Claude Code','Dynamics CRM']],
+ ['Integration',['MuleSoft','BizTalk','REST and WCF services','Web services','SAP to .NET','Splunk','Jenkins','UDeploy']],
+ ['Code and data',['C#','ASP.NET','VB.NET','Java','C and C++','SQL Server','Oracle','Entity Framework','NHibernate','LINQ','Snowflake']],
+ ['Front end',['Angular','JavaScript','HTML5','CSS','Ionic','jQuery']]
+];
+document.getElementById('skills').innerHTML=skills.map(([h,s])=>`<h4>${h}</h4><div class="chips">${s.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+
+const st=[
+ {n:'UNC Charlotte',y:'MSc 2009',c:'var(--blue)'},
+ {n:'Microsoft',y:'2013',c:'var(--blue)'},
+ {n:'Bank of America',y:'2014',c:'var(--green)'},
+ {n:'Wells Fargo',y:'2015–2020',c:'var(--green)'},
+ {n:'Capgemini',y:'2020–2023',c:'var(--red)'},
+ {n:'GDIT',y:'2023 – now',c:'var(--red)'}
+];
+const s=document.getElementById('metro'),fig=document.getElementById('fig');
+function lab(x,y,i,anc){
+  const p=st[i];
+  return `<text x="${x}" y="${y}" text-anchor="${anc}" font-size="16" font-weight="700" fill="var(--ink)">${p.n}</text><text x="${x}" y="${y+19}" text-anchor="${anc}" font-size="14" fill="var(--soft)">${p.y}</text>`;
+}
+const draw=()=>{
+  const W=s.clientWidth;
+  const vert=W<560;
+  const H=vert?460:280;
+  if(fig.clientHeight!==H){fig.style.height=H+'px'}
+  let out='',pts=[];
+  if(!vert){
+    const L=70,R=70,yl=H*0.64,yu=H*0.36,step=(W-L-R)/(st.length-1);
+    pts=st.map((p,i)=>({x:L+i*step,y:i<3?yl:yu}));
+    for(let i=0;i<pts.length-1;i++){
+      const a=pts[i],b=pts[i+1];let d;
+      if(a.y!==b.y){const m=(a.x+b.x)/2,h=Math.abs(a.y-b.y)/2;d=`M${a.x},${a.y}L${m-h},${a.y}L${m+h},${b.y}L${b.x},${b.y}`}
+      else d=`M${a.x},${a.y}L${b.x},${b.y}`;
+      out+=`<path d="${d}" fill="none" stroke="${st[i+1].c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    const e=pts[pts.length-1];
+    out+=`<path d="M${e.x},${e.y}L${W-12},${e.y}" stroke="var(--red)" stroke-width="10" stroke-dasharray="2 16" stroke-linecap="round"/>`;
+    pts.forEach((p,i)=>{out+=lab(p.x,i%2===1?p.y-34:p.y+42,i,'middle')});
+  }else{
+    const T=40,B=40,x=44,step=(H-T-B)/(st.length-1);
+    pts=st.map((p,i)=>({x,y:T+i*step}));
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];out+=`<path d="M${a.x},${a.y}L${b.x},${b.y}" stroke="${st[i+1].c}" stroke-width="10" stroke-linecap="round"/>`}
+    pts.forEach((p,i)=>{out+=lab(p.x+32,p.y-2,i,'start')});
+  }
+  pts.forEach((p,i)=>{
+    const last=i===st.length-1;
+    if(last)out+=`<circle class="now" cx="${p.x}" cy="${p.y}" r="14" fill="var(--red)" opacity=".4"/>`;
+    out+=`<circle cx="${p.x}" cy="${p.y}" r="${last?13:10}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${last?5:4}"/>`;
+  });
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
